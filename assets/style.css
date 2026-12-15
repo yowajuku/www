@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("fonts/SourceSerif4Variable-Roman.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif Pro";
+  src: url("fonts/SourceSerif4Variable-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --fg: #000;
+  --bg: #fff;
+  --tertiary: #f6f6f6;
+  --outer: max(1.25rem, 5vw);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Source Serif Pro", serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a, a:link, a:visited, a:hover, a:focus, a:active { color: var(--fg); }
+a { text-decoration-thickness: 1px; text-underline-offset: 0.25ch; }
+a:hover, a:focus { text-decoration-style: dashed; }
+a:active { text-decoration: none; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--fg); color: var(--bg); padding: .5rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+main { padding: 100px var(--outer) 25px; }
+.content { max-width: 650px; margin: 0 auto; }
+.center { text-align: center; }
+.spacer { height: 110px; }
+.spacer-lg { height: 140px; }
+.spacer-md { height: 80px; }
+
+.logo-wide { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+.brand {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1.5rem;
+}
+.brand img { display: block; }
+.brand h2 { margin: 0; }
+
+h2 { font-size: clamp(2.75rem, 6vw, 3.25rem); font-weight: 300; line-height: 1.2; }
+h2.section { font-size: 60px; font-weight: 700; text-align: center; margin: 0 0 1.5rem; }
+.center p { max-width: 40rem; margin-left: auto; margin-right: auto; }
+.center .brand, .center .note { max-width: none; }
+.lead { font-size: 1.5rem; }
+.note { font-size: .8rem; }
+
+table { border-collapse: collapse; margin: 0 auto; }
+.schedule th, .schedule td, .prices td { padding: .5em .9em; text-align: center; font-weight: 400; }
+.schedule thead th { font-weight: 400; }
+.schedule tbody th { font-weight: 400; }
+
+.gallery {
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  max-width: 1000px; margin: 2rem auto 0;
+}
+.gallery img { display: block; width: 300px; max-width: 100%; height: 225px; object-fit: cover; }
+
+.leader {
+  display: grid; grid-template-columns: auto 23%; gap: 2rem;
+  align-items: center; max-width: 800px; margin: 0 auto;
+}
+.leader img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 5%; display: block; }
+
+/* form */
+form.trial { max-width: 650px; margin: 2rem auto 0; }
+form.trial .field { margin-bottom: 1.25rem; }
+form.trial label { display: block; font-weight: 600; margin-bottom: .25rem; }
+form.trial .row { display: flex; gap: 1rem; }
+form.trial .row > * { flex: 1; min-width: 0; }
+form.trial input, form.trial select, form.trial textarea {
+  width: 100%; font: inherit; font-size: 1rem; padding: .6rem .7rem;
+  border: 1px solid #7e8993; border-radius: 0; background: var(--bg); color: var(--fg);
+}
+form.trial textarea { min-height: 7rem; }
+form.trial button {
+  font: inherit; font-size: 1rem; padding: .7rem 1.6rem; cursor: pointer;
+  background: var(--fg); color: var(--bg); border: 0; border-radius: 0;
+}
+form.trial button:hover { opacity: .9; }
+.req { color: #b00; }
+.hp { position: absolute; left: -9999px; }
+
+footer { background: var(--fg); color: var(--bg); padding: 2rem var(--outer); }
+footer a, footer a:link, footer a:visited, footer a:hover, footer a:focus, footer a:active { color: var(--bg); }
+footer .cols { display: flex; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+footer .cols > div { flex: 1; }
+footer p { margin: 0 0 1rem; }
+
+@media (max-width: 700px) {
+  main { padding-top: 60px; }
+  .spacer, .spacer-lg { height: 70px; }
+  .leader { grid-template-columns: 1fr; }
+  .leader img { max-width: 220px; margin: 0 auto; height: auto; }
+  form.trial .row, footer .cols { flex-direction: column; }
+  .schedule th, .schedule td { padding: .4em .4em; font-size: 1rem; }
+}

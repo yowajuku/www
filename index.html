@@ -91,14 +91,7 @@
     <p>Kontaktieren Sie uns durch das untenstehende Formular und kommen Sie auf bis zu 4 unverbindliche Probetrainings vorbei!</p>
     <p><em>Info: Das Kids- und Jugendtraining ist zur Zeit gut ausgelastet und es ist möglich, dass wir eingehende Anmeldungen in eine Warteliste aufnehmen – genaue Infos dazu werden Sie per Email erhalten.</em></p>
 
-    <!--
-      PLATZHALTER: Das Formular sendet noch nirgendwohin.
-      Ersetzen Sie action="FORM_ENDPOINT_PLACEHOLDER" durch die URL Ihres Dienstes, z. B.
-        - Web3Forms:  action="https://api.web3forms.com/submit"  + <input type="hidden" name="access_key" value="...">
-        - Netlify:    entfernen Sie action, fügen Sie  data-netlify="true"  und  name="probetraining"  zum <form> hinzu
-      Das Feld "botcheck" ist ein Spam-Honeypot und kann bei Bedarf angepasst werden.
-    -->
-    <form class="trial" id="probetraining" method="post" action="FORM_ENDPOINT_PLACEHOLDER" style="text-align:left">
+    <form class="trial" id="probetraining" method="POST" action="https://form.taxi/s/dm6sjzv" style="text-align:left">
       <div class="field">
         <label for="vorname">Name <span class="req">*</span></label>
         <div class="row">
@@ -125,7 +118,7 @@
         <label for="nachricht">Nachricht</label>
         <textarea id="nachricht" name="nachricht"></textarea>
       </div>
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="checkbox" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Anmelden</button>
     </form>
   </section>
